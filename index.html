@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เว็บเลือกตั้ง</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ลงคะแนนเสียง</h1>
+      <p>กรุณาลงชื่อก่อนลงคะแนนเสียง</p>
+      <button id="open-admin" class="btn btn-secondary" style="position: absolute; right: 24px; top: 24px;">Admin</button>
+    </header>
+
+    <section class="sign-in">
+      <h2>ลงชื่อผู้ลงคะแนน</h2>
+      <form id="voter-form">
+        <label>
+          ชื่อ:
+          <input type="text" id="firstName" placeholder="ชื่อ" required />
+        </label>
+        <label>
+          นามสกุล:
+          <input type="text" id="lastName" placeholder="นามสกุล" required />
+        </label>
+        <label>
+          ห้อง:
+          <input type="text" id="room" placeholder="ห้อง" required />
+        </label>
+        <label>
+          ชั้น:
+          <input type="text" id="grade" placeholder="ชั้น" required />
+        </label>
+        <label>
+          เลขที่:
+          <input type="text" id="seatNumber" placeholder="เลขที่" required />
+        </label>
+        <button type="submit" class="btn btn-primary">ลงชื่อ</button>
+      </form>
+      <div id="signed-in-info" class="info hidden"></div>
+    </section>
+
+    <section class="candidates">
+      <h2>เลือกหมายเลขผู้สมัคร</h2>
+      <div class="candidate-buttons">
+        <button class="btn btn-vote" data-candidate="2">หมายเลข 2</button>
+        <button class="btn btn-vote" data-candidate="3">หมายเลข 3</button>
+        <button class="btn btn-vote" data-candidate="4">หมายเลข 4</button>
+      </div>
+      <div id="vote-message" class="message"></div>
+    </section>
+
+    <section class="results">
+      <h2>ดูคะแนนเสียง</h2>
+      <button id="show-results" class="btn btn-secondary">ดูคะแนนเสียง</button>
+      <div id="results-panel" class="results-panel hidden">
+        <div class="summary">
+          <p>คะแนนทั้งหมด</p>
+          <ul>
+            <li>หมายเลข 2: <span id="count-2">0</span></li>
+            <li>หมายเลข 3: <span id="count-3">0</span></li>
+            <li>หมายเลข 4: <span id="count-4">0</span></li>
+          </ul>
+        </div>
+        <div class="voter-list">
+          <h3>รายละเอียดผู้ลงคะแนน</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>ชื่อ-สกุล</th>
+                <th>ชั้น</th>
+                <th>ห้อง</th>
+                <th>เลขที่</th>
+                <th>เลือกหมายเลข</th>
+              </tr>
+            </thead>
+            <tbody id="vote-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Admin login modal -->
+  <div id="admin-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>เข้าสู่ระบบแอดมิน</h3>
+      <label>รหัสผ่าน:
+        <input id="admin-password" type="password" />
+      </label>
+      <div class="modal-actions">
+        <button id="admin-login-btn" class="btn btn-primary">เข้าสู่ระบบ</button>
+        <button id="admin-cancel-btn" class="btn btn-secondary">ยกเลิก</button>
+      </div>
+      <p id="admin-login-message" class="message"></p>
+    </div>
+  </div>
+
+  <!-- Admin panel -->
+  <div id="admin-panel" class="admin-panel hidden">
+    <div class="container">
+      <header>
+        <h2>หน้าจัดการคะแนนเสียง (Admin)</h2>
+        <button id="admin-logout" class="btn btn-secondary">ออกจากระบบ</button>
+      </header>
+      <section>
+        <p>แก้ไขหรือลบคะแนนเสียงด้านล่างแล้วกดบันทึก ข้อมูลจะถูกเก็บตลอดในเครื่อง</p>
+        <table id="admin-vote-table">
+          <thead>
+            <tr>
+              <th>ชื่อ-สกุล</th>
+              <th>ชั้น</th>
+              <th>ห้อง</th>
+              <th>เลขที่</th>
+              <th>เลือกหมายเลข</th>
+              <th>การกระทำ</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div style="margin-top:12px">
+          <button id="admin-save" class="btn btn-primary">บันทึกการเปลี่ยนแปลง</button>
+          <button id="admin-close" class="btn btn-secondary">ปิด</button>
+        </div>
+      </section>
+    </div>
+  </div>
+    <script src="app.js"></script>
+  </body>
+  </html>

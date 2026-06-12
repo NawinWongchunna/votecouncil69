@@ -1,0 +1,213 @@
+:root {
+  --bg: #111111;
+  --panel: #1f1f1f;
+  --text: #ffffff;
+  --highlight: #ff8c00;
+  --accent: #ff6f00;
+  --danger: #f44336;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Kanit", sans-serif;
+  background: radial-gradient(circle at top, #2d1300 0%, #0c0c0c 55%);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header { position: relative; }
+
+header h1 {
+  margin: 0;
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+}
+
+header p {
+  margin: 12px auto 0;
+  color: #ffa848;
+}
+
+section {
+  background: var(--panel);
+  border: 1px solid rgba(255, 140, 0, 0.25);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 0 40px rgba(255, 140, 0, 0.12);
+}
+
+h2 {
+  margin-top: 0;
+  color: #ffb347;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.98rem;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 6px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: #171717;
+  color: #fff;
+}
+
+button.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--highlight), var(--accent));
+  color: #111;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--highlight);
+  color: var(--text);
+}
+
+.btn-vote {
+  min-width: 140px;
+  margin: 8px;
+  background: #1b1b1b;
+  color: var(--text);
+  border: 1px solid rgba(255, 140, 0, 0.4);
+}
+
+.btn-vote:hover {
+  background: #2d2d2d;
+}
+
+.candidate-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.message {
+  margin-top: 16px;
+  font-size: 1rem;
+  min-height: 1.2em;
+}
+
+.hidden {
+  display: none;
+}
+
+.results-panel {
+  margin-top: 18px;
+}
+
+.summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.summary li {
+  margin-bottom: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+th {
+  color: #ffb347;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 700px) {
+  .candidate-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn-vote {
+    width: 100%;
+  }
+}
+
+/* Admin modal and panel */
+.modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.modal .modal-content {
+  background: #141414;
+  border-radius: 12px;
+  padding: 18px;
+  width: 320px;
+  border: 1px solid rgba(255,140,0,0.2);
+}
+.admin-panel {
+  position: fixed;
+  left: 40px;
+  right: 40px;
+  top: 80px;
+  bottom: 40px;
+  background: #151515;
+  border-radius: 12px;
+  padding: 20px;
+  z-index: 1900;
+  overflow: auto;
+  border: 1px solid rgba(255,140,0,0.2);
+}
+.admin-panel table input, .admin-panel table select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #171717;
+  color: #fff;
+}
+.hidden { display: none; }
