@@ -1,6 +1,6 @@
 const STORAGE_KEY = "electionVotes";
 // Admin password for entering admin panel (change as needed)
-const ADMIN_PASSWORD = "1234";
+const ADMIN_PASSWORD = "council68";
 const voterForm = document.getElementById("voter-form");
 const signedInInfo = document.getElementById("signed-in-info");
 const voteMessage = document.getElementById("vote-message");
@@ -140,9 +140,27 @@ voteButtons.forEach((button) => {
   });
 });
 
+const resultsModal = document.getElementById("results-modal");
+const resultsClose = document.getElementById("results-close");
+
 showResultsButton.addEventListener("click", () => {
-  resultsPanel.classList.toggle("hidden");
+  // open modal and blur background
+  resultsModal.classList.remove("hidden");
+  document.body.classList.add("blurred");
   renderResults();
+});
+
+resultsClose.addEventListener("click", () => {
+  resultsModal.classList.add("hidden");
+  document.body.classList.remove("blurred");
+});
+
+// close modal when clicking outside content
+resultsModal.addEventListener("click", (e) => {
+  if (e.target === resultsModal) {
+    resultsModal.classList.add("hidden");
+    document.body.classList.remove("blurred");
+  }
 });
 
 loadVotes();

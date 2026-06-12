@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>เว็บเลือกตั้ง</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -11,7 +12,7 @@
     <header>
       <h1>ลงคะแนนเสียง</h1>
       <p>กรุณาลงชื่อก่อนลงคะแนนเสียง</p>
-      <button id="open-admin" class="btn btn-secondary" style="position: absolute; right: 24px; top: 24px;">Admin</button>
+      <button id="open-admin" class="btn admin-btn" aria-label="Open admin panel"><span class="admin-icon">🔒</span> แอดมิน</button>
     </header>
 
     <section class="sign-in">
@@ -55,7 +56,17 @@
     <section class="results">
       <h2>ดูคะแนนเสียง</h2>
       <button id="show-results" class="btn btn-secondary">ดูคะแนนเสียง</button>
-      <div id="results-panel" class="results-panel hidden">
+    </section>
+  </div>
+
+  <!-- Results modal (moved outside container so background blur won't affect it) -->
+  <div id="results-modal" class="modal hidden">
+    <div class="modal-content results-modal-content">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <h3 style="margin:0; color:var(--accent)">คะแนนเสียง</h3>
+        <button id="results-close" class="btn btn-secondary">ปิด</button>
+      </div>
+      <div class="results-panel" style="margin-top:12px; background:transparent; box-shadow:none; border:none; padding:0;">
         <div class="summary">
           <p>คะแนนทั้งหมด</p>
           <ul>
@@ -80,7 +91,7 @@
           </table>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 
   <!-- Admin login modal -->
