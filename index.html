@@ -50,8 +50,23 @@
   .btn-submit:hover { background: #000000; }
   .btn-submit:active { transform: scale(0.98); }
   .btn-submit:disabled { background: #9e9e9e; cursor: not-allowed; }
-  .view-results-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #ff9f1c 0%, #000000 100%); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; margin-bottom: 14px; transition: opacity 0.2s, transform 0.1s; }
-  .view-results-btn:hover { opacity: 0.95; transform: translateY(-1px); }
+  .view-results-btn { width: auto; padding: 8px 12px; background: #eceff1; color: #37474f; border: 1px solid #cfd8dc; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.2s, opacity 0.2s; opacity: 0.75; }
+  .view-results-btn:hover { background: #e0e0e0; opacity: 1; }
+  .results-link-wrap { position: absolute; top: 18px; right: 18px; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1000; }
+  .modal-backdrop.show { display: flex; }
+  .modal-card { width: min(420px, 100%); background: white; border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.24); overflow: hidden; }
+  .modal-header { padding: 18px 20px; background: #000000; color: white; font-size: 18px; font-weight: 700; }
+  .modal-body { padding: 20px; }
+  .modal-body p { margin-bottom: 14px; color: #37474f; font-size: 15px; }
+  .modal-body input { width: 100%; padding: 12px 14px; border: 1.5px solid #cfd8dc; border-radius: 10px; font-size: 15px; background: #fafafa; }
+  .modal-error { margin-top: 12px; color: #c62828; font-size: 14px; display: none; }
+  .modal-error.show { display: block; }
+  .modal-actions { display: flex; gap: 12px; padding: 16px 20px 20px; justify-content: flex-end; }
+  .btn-secondary, .btn-primary { padding: 12px 16px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn-secondary { background: #eceff1; color: #37474f; }
+  .btn-primary { background: #000000; color: white; }
 
   /* alerts */
   .alert { padding: 12px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 16px; display: none; }
@@ -62,10 +77,10 @@
   /* success screen */
   .success-screen { display: none; text-align: center; padding: 40px 20px; }
   .success-screen.show { display: block; }
-  .vote-form-area { display: block; }
+  .vote-form-area { display: block; position: relative; }
   .vote-form-area.hidden { display: none; }
 
-  .checkmark { font-size: 64px; margin-bottom: 16px; }
+  .checkmark { font-size: 64px; margin-bottom: 16px; 
   .success-title { font-size: 22px; font-weight: 700; color: #2e7d32; margin-bottom: 8px; }
   .success-sub { font-size: 15px; color: #546e7a; }
   .voted-for { margin-top: 20px; background: #e8f5e9; border-radius: 12px; padding: 16px; display: inline-block; }
@@ -178,8 +193,25 @@
 
     </div>
 
-    <button class="view-results-btn" onclick="window.location.href='results.html'">📊 ไปหน้าดูคะแนน</button>
+    <div class="results-link-wrap">
+      <button class="view-results-btn" onclick="showResultsModal()">📊 ดูคะแนน (Admin)</button>
+    </div>
     <button class="btn-submit" id="btnSubmit" onclick="submitVote()">✅ ยืนยันลงคะแนนเสียง</button>
+  </div>
+
+  <div class="modal-backdrop" id="passwordModal">
+    <div class="modal-card">
+      <div class="modal-header">เข้าสู่ระบบ Admin</div>
+      <div class="modal-body">
+        <p>กรุณากรอกรหัสผ่านเพื่อดูหน้าคะแนน</p>
+        <input type="password" id="resultsPassword" placeholder="รหัสผ่าน Admin" />
+        <div class="modal-error" id="modalError">คุณไม่มีสิทธิ์ดูคะแนนนอกจาก Admin</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="hideResultsModal()">ยกเลิก</button>
+        <button class="btn-primary" onclick="submitResultsPassword()">ยืนยัน</button>
+      </div>
+    </div>
   </div>
 
   <div class="success-screen" id="successScreen">
@@ -256,6 +288,27 @@ async function submitVote() {
   document.getElementById('successNum').textContent = 'เบอร์ ' + selected;
   document.getElementById('successName').textContent = candidates[selected].name;
   document.getElementById('successScreen').classList.add('show');
+}
+
+function showResultsModal() {
+  document.getElementById('resultsPassword').value = '';
+  const errorEl = document.getElementById('modalError');
+  errorEl.classList.remove('show');
+  document.getElementById('passwordModal').classList.add('show');
+}
+
+function hideResultsModal() {
+  document.getElementById('passwordModal').classList.remove('show');
+}
+
+function submitResultsPassword() {
+  const password = document.getElementById('resultsPassword').value;
+  const errorEl = document.getElementById('modalError');
+  if (password === 'council68') {
+    window.location.href = 'results.html';
+  } else {
+    errorEl.classList.add('show');
+  }
 }
 </script>
 </body>
